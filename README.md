@@ -1,0 +1,38 @@
+# Kannada property handwriting OCR
+
+Dataset format v1 • recognition only • UTF-8 JSONL
+
+One complete document may have many pages. Keep one PNG or JPG per page and one JSON object per handwritten region. Use the original pixel coordinates after fixing page orientation. Store each image once. Derive the model input from the rectangle at training and evaluation time. Do not draw boxes on the input. This is a dataset format, not a Bodhan training API.
+
+## Daily batches
+
+    data/2026-12-16/annotations.jsonl
+    data/2026-12-16/images/S001-p01.png
+
+The date is the collection date. Image paths start at data/. The following illustrates one pending row. Adapt the coordinates to the image.
+
+    {"id":"S001-p01-r01","document_id":"S001","source_text_id":"story-001","style_id":"writer-017","image":"2026-12-16/images/S001-p01.png","bbox_xywh":[100,300,450,130],"source":"synthetic","kind":"transaction","split":"pending","status":"draft","reviewer":null,"prompt_text":"ನಗರ ಸರ್ವೆ ನಂ. 325/2","text":""}
+
+* Use stable unique region IDs. All pages of one document share document_id. Reuse source_text_id for copies of the same source document. Use style_id for a pseudonymous writer or shared handwriting reference family. Group unknown historical writers by likely common source and check for duplicates manually.
+* source is synthetic, human_copy or historical. kind can be transaction, holder_name, date, survey_number, amount or another consistent region category. bbox_xywh means left, top, width, height in pixels. Keep all Kannada marks. Check automatic boxes against the image.
+* prompt_text is optional generation input. text is the transcription of what is actually visible. Keep numerals, punctuation, spelling and line breaks. Never silently fix a name. If an image renders a different word, transcribe the visible word or regenerate the image. Mark illegible regions unresolved and keep them pending.
+* For test samples get two independent readings and resolve disagreements before assigning verified and recording a reviewer ID. The validator checks metadata only. It cannot judge handwriting. Only include approved, de-identified data. Keep sensitive originals outside Git. Do not place generated examples based on historical references into a split different from their originals.
+* Commit batches after validation. Keep predictions outside data/. Track counts by distinct documents, writers and regions. Use Git LFS before scaling up binary storage.
+
+## Evaluation
+
+    python -m pip install -r requirements.txt
+    python -m unittest
+    python evaluate.py
+    python evaluate.py --predictions runs/base.jsonl
+    python evaluate.py --predictions runs/tuned.jsonl
+
+Run from repository root. The default split is test. Use --split val during development. Provide exactly one prediction per region, including an empty string for failed recognition.
+
+    {"id":"S001-p01-r01","prediction":"ನಗರ ಸರ್ವೆ ನಂ. 325/2"}
+
+Freeze the test document IDs, images and labels at a tagged Git commit before the baseline run. Avoid overlap in source texts, writers, related images and documents. The validator catches repeated IDs, exact decoded image duplicates across splits and invalid boxes. Check near duplicates separately. Use identical image regions, preprocessing, prompts and decoding for both models. Record model revision, code commit and dependency versions. Use val for checkpoint selection. Score the sealed test again only after selecting the checkpoint.
+
+Metrics use NFC Unicode normalization and collapse whitespace. CER uses Unicode code points, grapheme error uses extended grapheme clusters and WER uses whitespace tokens. Error rates are summed edit distances divided by total reference units and can exceed 100%. Exact match is the percent of regions matching after normalization. Numeric exact match compares ordered number strings in regions containing reference digits. Inspect holder_name and survey_number exact match separately. Report synthetic and historical scores separately. A synthetic score alone cannot measure real historical performance.
+
+Model reference: https://huggingface.co/bodhan-ai/indic-ocr

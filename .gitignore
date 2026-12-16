@@ -1,0 +1,9 @@
+local/
+runs/
+__pycache__/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+!data/**/*.png
+!data/**/*.jpg
