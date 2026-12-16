@@ -36,3 +36,15 @@ Freeze the test document IDs, images and labels at a tagged Git commit before th
 Metrics use NFC Unicode normalization and collapse whitespace. CER uses Unicode code points, grapheme error uses extended grapheme clusters and WER uses whitespace tokens. Error rates are summed edit distances divided by total reference units and can exceed 100%. Exact match is the percent of regions matching after normalization. Numeric exact match compares ordered number strings in regions containing reference digits. Inspect holder_name and survey_number exact match separately. Report synthetic and historical scores separately. A synthetic score alone cannot measure real historical performance.
 
 Model reference: https://huggingface.co/bodhan-ai/indic-ocr
+
+## Batch 001 · 2026-12-16
+
+Two fictional synthetic pages, a purchase and a partition. No original property scans. 2 pages, 6 paragraphs, 24 lines, 20 selected word regions. The 52 views represent only two documents. Do not combine nested views into one benchmark score. Use paragraph regions for the primary recognition score, with separate diagnostic scores for other levels.
+
+Each row stores parent_id, candidate_text (unverified), review_notes and prompt_text. The text target stays blank until verification. Five rows in S0002 are unresolved, including parent regions, due to date, survey and area digits. The remaining rows are drafts. No independent human review has taken place. Do not use pending rows to train or evaluate.
+
+    python evaluate.py
+    python export_regions.py local/regions-001
+    python review.py 2026-12-16 local-review.html
+
+The exporter creates lossless PNG views and regions.jsonl in a new directory. The offline review page exports draft edits only. Reconcile related regions before promotion. Never treat a prompt as proof of the visible transcription.
