@@ -48,3 +48,7 @@ Each row stores parent_id, candidate_text (unverified), review_notes and prompt_
     python review.py 2026-12-16 local-review.html
 
 The exporter creates lossless PNG views and regions.jsonl in a new directory. The offline review page exports draft edits only. Reconcile related regions before promotion. Never treat a prompt as proof of the visible transcription.
+
+## Batch 002 · 2026-12-16
+
+[Ten fictional property forms](data/2026-12-16-b02) with simulated handwriting. The 122 views include 10 pages, 10 paragraphs, 62 lines and 40 selected words. All are pending independent transcription review. Generate an offline editor with `python review.py 2026-12-16-b02 Review-002.html`.
