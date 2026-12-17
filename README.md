@@ -52,3 +52,7 @@ The exporter creates lossless PNG views and regions.jsonl in a new directory. Th
 ## Batch 002 · 2026-12-16
 
 [Ten fictional property forms](data/2026-12-16-b02) with simulated handwriting. The 122 views include 10 pages, 10 paragraphs, 62 lines and 40 selected words. All are pending independent transcription review. Generate an offline editor with `python review.py 2026-12-16-b02 Review-002.html`.
+
+## Batch 003 · 2026-12-17
+
+[S0013](data/2026-12-17) includes three handwriting variants of one two-entry register continuation with 102 pending line annotations. Run `python review.py 2026-12-17 Review-003.html` to inspect the images and readings together.
