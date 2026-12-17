@@ -56,3 +56,7 @@ The exporter creates lossless PNG views and regions.jsonl in a new directory. Th
 ## Batch 003 · 2026-12-17
 
 [S0013](data/2026-12-17) includes three handwriting variants of one two-entry register continuation with 102 pending line annotations. Run `python review.py 2026-12-17 Review-003.html` to inspect the images and readings together.
+
+## Batch 004 · 2026-12-17
+
+[Ten property register continuations](data/2026-12-17-b04) contain 20 fictional transactions and 338 pending line annotations. The 70 repeated footer lines are marked separately. Review the 29 unresolved readings before assigning any targets.
