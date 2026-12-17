@@ -60,3 +60,7 @@ The exporter creates lossless PNG views and regions.jsonl in a new directory. Th
 ## Batch 004 · 2026-12-17
 
 [Ten property register continuations](data/2026-12-17-b04) contain 20 fictional transactions and 338 pending line annotations. The 70 repeated footer lines are marked separately. Review the 29 unresolved readings before assigning any targets.
+
+## Batch 005 · 2026-12-17
+
+[Ten layout variants](data/2026-12-17-b05) include typeset Kannada and a separate printed.json alongside 126 pending handwriting annotations.
