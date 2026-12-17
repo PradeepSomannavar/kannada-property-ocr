@@ -64,3 +64,7 @@ The exporter creates lossless PNG views and regions.jsonl in a new directory. Th
 ## Batch 005 · 2026-12-17
 
 [Ten layout variants](data/2026-12-17-b05) include typeset Kannada and a separate printed.json alongside 126 pending handwriting annotations.
+
+## Batch 006 · 2026-12-17
+
+[Three compact handwriting samples](data/2026-12-17-b06) cover family details, site possession and property tax. They include 55 pending line annotations.
