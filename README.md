@@ -80,3 +80,7 @@ The exporter creates lossless PNG views and regions.jsonl in a new directory. Th
 ## Batch 009 · 2026-12-18
 
 [Ten synthetic transaction documents](data/2026-12-18-b09) include 129 pending handwriting regions. Eleven readings need particular attention.
+
+## Batch 010 · 2026-12-18
+
+[Ten vocabulary-focused property forms](data/2026-12-18-b10) contain 130 pending handwriting lines. The [word index](data/2026-12-18-b10/vocabulary.tsv) links 234 distinct Kannada word forms to line IDs.
