@@ -84,3 +84,7 @@ The exporter creates lossless PNG views and regions.jsonl in a new directory. Th
 ## Batch 010 · 2026-12-18
 
 [Ten vocabulary-focused property forms](data/2026-12-18-b10) contain 130 pending handwriting lines. The [word index](data/2026-12-18-b10/vocabulary.tsv) links 234 distinct Kannada word forms to line IDs.
+
+## Batch 011 · 2026-12-18
+
+[Ten synthetic case layouts](data/2026-12-18-b11) add 130 pending handwriting lines. The [vocabulary index](data/2026-12-18-b11/vocabulary.tsv) links 219 new Kannada candidate word forms to their source lines.
