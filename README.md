@@ -76,3 +76,7 @@ The exporter creates lossless PNG views and regions.jsonl in a new directory. Th
 ## Batch 008 · 2026-12-18
 
 [Ten property layouts](data/2026-12-18-b08) add 80 pending handwriting regions with typeset Kannada recorded separately. Five readings require particular attention.
+
+## Batch 009 · 2026-12-18
+
+[Ten synthetic transaction documents](data/2026-12-18-b09) include 129 pending handwriting regions. Eleven readings need particular attention.
