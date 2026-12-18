@@ -68,3 +68,7 @@ The exporter creates lossless PNG views and regions.jsonl in a new directory. Th
 ## Batch 006 · 2026-12-17
 
 [Three compact handwriting samples](data/2026-12-17-b06) cover family details, site possession and property tax. They include 55 pending line annotations.
+
+## Batch 007 · 2026-12-18
+
+[Survey sketch, khata transfer application and family tree](data/2026-12-18-b07) include 43 pending handwriting regions and separate typeset Kannada labels.
