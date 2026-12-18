@@ -72,3 +72,7 @@ The exporter creates lossless PNG views and regions.jsonl in a new directory. Th
 ## Batch 007 · 2026-12-18
 
 [Survey sketch, khata transfer application and family tree](data/2026-12-18-b07) include 43 pending handwriting regions and separate typeset Kannada labels.
+
+## Batch 008 · 2026-12-18
+
+[Ten property layouts](data/2026-12-18-b08) add 80 pending handwriting regions with typeset Kannada recorded separately. Five readings require particular attention.
